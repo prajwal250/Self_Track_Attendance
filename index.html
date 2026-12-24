@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang = 'en'>
+<head>
+    <meta charset = 'UTF-8'>
+    <meta name = 'viewport' content = 'width=device-width, initial-scale=1'>
+    <title>Self Attendance</title>
+    <meta name = 'description' content = 'Free period-wise attendance tracker for college students. Mark classes, see your attendance percentage and how many you can miss before dropping below 75%. No sign-up needed.'>
+    <link rel = 'canonical' href = 'https://prajwal250.github.io/Self_Track_Attendance/'>
+    <meta property = 'og:type' content = 'website'>
+    <meta property = 'og:title' content = 'Can you bunk tomorrow? Free attendance tracker'>
+    <meta property = 'og:description' content = 'Period-wise tracking and a 75% calculator. Works instantly, no sign-up.'>
+    <meta property = 'og:url' content = 'https://prajwal250.github.io/Self_Track_Attendance/'>
+    <meta property = 'og:image' content = 'https://prajwal250.github.io/Self_Track_Attendance/Self_Attendance_Share.png'>
+    <meta property = 'og:image:width' content = '1200'>
+    <meta property = 'og:image:height' content = '630'>
+    <meta name = 'twitter:card' content = 'summary_large_image'>
+    <link rel = 'icon' type = 'image/png' href = 'Self_Attendance_Logo_Icon.png'>
+    <link rel = 'stylesheet' href = 'Self_Attendance_Design.css?v=7'>
+    <script type = 'application/ld+json'>{"@context": "https://schema.org", "@type": "WebApplication", "name": "Self Attendance", "url": "https://prajwal250.github.io/Self_Track_Attendance/", "description": "Free period-wise attendance tracker for college students. Mark classes, see your attendance percentage and how many you can miss before dropping below 75%. No sign-up needed.", "applicationCategory": "EducationalApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "INR"}}</script>
+</head>
+<body class = 'is-empty'>
+    <header class = 'appbar'>
+        <a class = 'brand' href = './'><img src = 'Self_Attendance_Logo_Icon.png' alt = '' width = '34' height = '34'> Self Attendance</a>
+        <span id = 'save-state' role = 'status'></span>
+        <span id = 'mode-badge'>Guest · saved on this device</span>
+        <button class = 'btn primary sign-in-btn'>Sign in to sync</button>
+        <button class = 'btn ghost sign-out-btn'>Sign out</button>
+    </header>
+    <main>
+        <section id = 'first-time'>
+            <h1>Know if you can skip tomorrow's class</h1>
+            <p class = 'lead'>Track attendance period by period and see how many classes you can miss before falling below 75%. Free, no sign-up.</p>
+            <p><strong id = 'temp0'></strong></p>
+            <div class = 'hero-actions'>
+                <button class = 'btn primary big' id = 'create-btn'>Create my timetable</button>
+                <button class = 'btn big demo-btn'>Try a sample week</button>
+            </div>
+            <label class = 'file-label'>Already have a backup file? <input type = 'file' class = 'file_inputs' accept = '.json,application/json'></label>
+            <p class = 'hint'>Have an account? <button class = 'link sign-in-btn'>Sign in with Google</button> to get your data on this device.</p>
+        </section>
+        <nav>
+            <h2 id = 'theme'></h2>
+            <label for = 'myCheckbox' class = 'common-period-name'>Fill many periods with one subject (tick, type the name, tap periods):</label>
+            <input type = 'checkbox' id = 'myCheckbox' class = 'common-period-name'>
+            <input type = 'text' id = 'cpn' class = 'common-period-name' disabled placeholder = 'Subject name'>
+            <fieldset id = 'status'>
+                <legend>Choose a status, then tap periods:</legend>
+                <label><input type = 'radio' name = 'status' value = '' checked> None</label>
+                <label><input type = 'radio' name = 'status' value = 'Present'> Present</label>
+                <label><input type = 'radio' name = 'status' value = 'Absent'> Absent</label>
+                <label><input type = 'radio' name = 'status' value = 'no-class'> Class Cancelled</label>
+                <label><input type = 'radio' name = 'status' value = 'remove'> Remove Current Status</label>
+            </fieldset>
+        </nav>
+        <div id = 'table-container'></div>
+        <div id = 'most_important'>
+            <button id = 'add-week-btn'>Add New Week</button>
+            <div id = 'first-time-date'>
+                <h2>Please select a start date for your Attendance timetable:</h2><br>
+                <h4>⚠ You can store a maximum of <strong id = 'max-time-html'></strong> of Attendance data under this theme. <br>⚠ Once you declare the start date, <strong>it cannot be changed</strong> later!</h4>
+                <input type = 'date' id = 'start-date'>
+                <button id = 'submit-date'>Submit</button>
+                <button id = 'cancel-date'>Cancel</button>
+            </div>
+            <label for = 'period_select'>Number of Periods:</label>
+            <select id = 'period_select' name = 'period_select'></select>
+            <span id = 'start_end_date'><span id = 'start-date-label'>Start Date :</span> <span id = 'start-date-value'></span>, <span id = 'end-date-label'>End Date :</span> <span id = 'end-date-value'></span></span>
+            <button id = 'toggle_notes'>Show Current Theme Notes</button><br><br>
+            <section id = 'theme-notes-section'>
+                <span><input type = 'date' id = 'add-date-notes' /><button id = 'gen-date-notes'>Generate Selected Date's Timed Period Notes</button><button id = 'input-date-notes'>Add Multiple Date's Notes</button><button id = 'scroll-date-notes'>Scroll to Selected Date's Notes</button></span>
+                <h3 id = 'theme-notes-heading'></h3>
+                <textarea id = 'show_notes_date' readonly></textarea>
+                <textarea id = 'theme-notes' placeholder = 'Type your notes here...'></textarea>
+            </section>
+            <button id = 'show-latest-btn' class = 'week-btn-beside'>Show Latest Timetable</button>
+            <button id = 'copy-latest-btn' class = 'week-btn-beside'>Copy Latest Timetable</button>
+            <button id = 'paste-latest-btn' class = 'week-btn-beside'>Paste Dictionary to Update Latest Timetable</button>
+            <button id = 'reset-latest-btn' class = 'week-btn-beside'>Reset Latest Timetable</button>
+            <div id = 'latest-timetable'>
+                <h3 id = 'latest-timetable-heading'></h3>
+                <table id = 'latest-timetable-main'>
+                    <thead><tr></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+            <div id = 'themes-section'>
+                <select id = 'themeDropdown'><option value = ''>Select a Theme to Switch to ....</option></select>
+                <button class = 'themeclass' id = 'add-new-theme-btn'>Add New Theme...</button>
+                <button class = 'themeclass' id = 'rename-theme-btn'>Rename Current Theme...</button>
+                <button class = 'themeclass' id = 'delete-theme-btn'>Delete Theme...</button>
+            </div>
+        </div>
+        <div id = 'lets-do-it'>
+            <button id = 'save-data-btn'>Save Data</button>
+            <button id = 'popup-btn'>Show and Restore Deleted Dates</button>
+            <button id = 'period-time-toggle'>Open Timings Form</button>
+            <div id = 'period-time'></div><br>
+            <button id = 'attendance-btn'>Display Attendance</button>
+            <button id = 'download-btn'>Download data</button>
+            <label class = 'file-label'>Load a saved file <input type = 'file' class = 'file_inputs' accept = '.json,application/json'></label><br><br>
+            <div id = 'attendance-display-section'></div>
+            <div id = 'period-container'></div>
+        </div>
+        <section id = 'userStatusArea'>
+            <h2 id = 'user-heading'>Your account</h2>
+            <img id = 'userPhoto' alt = 'Your photo' width = '64' height = '64' referrerpolicy = 'no-referrer'>
+            <div id = 'userInfo'>
+                <p><strong>Name:</strong> <span id = 'userName'></span></p>
+                <p><strong>Email:</strong> <span id = 'userEmail'></span></p>
+                <p><strong>Account created:</strong> <span id = 'accountcreationtime'></span></p>
+            </div>
+            <p id = 'usersignstatus'><span id = 'signin-message'></span> <span id = 'last-signin-part'>Last sign in: <span id = 'last-signin-time'></span></span></p>
+            <p id = 'main_theme_creation_time'><span id = 'theme-created-part'>Theme "<span id = 'created-theme-name'></span>" created on <span id = 'created-time'></span>.</span> <span id = 'last-saved-part'>Last saved on <span id = 'last-saved-time'></span>.</span></p>
+        </section>
+        <section class = 'info'>
+            <h2>A period-wise attendance tracker built for students</h2>
+            <ul class = 'features'>
+                <li><strong>75% planner</strong> for every subject, with your own target.</li>
+                <li><strong>Weekly timetable</strong> you fill once and reuse.</li>
+                <li><strong>Date-range filters</strong> to check a term or the last few days.</li>
+                <li><strong>Backups</strong> as a file, or sync by signing in.</li>
+            </ul>
+            <details class = 'panel' id = 'calculator'>
+                <summary>75% attendance calculator</summary>
+                <p>Enter your class counts to see how many you can miss, or how many you need to attend.</p>
+                <form class = 'calc' onsubmit = 'return false'>
+                    <label>Classes attended <input id = 'calc-attended' type = 'number' min = '0' inputmode = 'numeric' value = '30'></label>
+                    <label>Classes held <input id = 'calc-held' type = 'number' min = '0' inputmode = 'numeric' value = '40'></label>
+                    <label>Required % <input id = 'calc-required' type = 'number' min = '1' max = '100' inputmode = 'numeric' value = '75'></label>
+                </form>
+                <p class = 'result' id = 'calc-result' role = 'status'></p>
+                <h2>How it works</h2>
+                <p>Attendance % = attended &divide; held &times; 100. If you are above the requirement, you can miss classes until attended &divide; held reaches it. If you are below, every class you attend adds one to both numbers until the ratio reaches the requirement.</p>
+                <p>Example: 30 of 40 is exactly 75%, so you cannot miss the next one. 30 of 45 is 66.7%, so you need 15 classes in a row.</p>
+                <p>Rules differ between colleges (medical leave, per-subject limits), so check yours.</p>
+            </details>
+            <h2>Questions</h2>
+            <details><summary>Is it free?</summary><p>Yes. Every feature works without paying and without signing up.</p></details>
+            <details><summary>Do I need to sign in?</summary><p>No. As a guest your timetable is saved in this browser. Sign in with Google only if you want it on other devices too.</p></details>
+            <details><summary>How is attendance calculated?</summary><p>Present divided by Present plus Absent. Cancelled and unmarked classes are not counted. Your college may count differently, so treat its records as final.</p></details>
+            <details><summary>How many classes can I miss at 75%?</summary><p>Open Display Attendance: each subject shows how many classes you can miss, or how many you must attend to get back to your target.</p></details>
+            <details><summary>Can I lose my data as a guest?</summary><p>Clearing browser data or using private browsing removes it. Use Download data for a backup, or sign in.</p></details>
+            <p>For personal use. Not affiliated with any college; not an official record.</p>
+            <details class = 'panel' id = 'privacy'>
+                <summary>Privacy</summary>
+                <h2>Guest use</h2>
+                <p>Your timetable, attendance, notes and timings stay in your own browser (local storage). They are not sent to our server.</p>
+                <h2>If you sign in with Google</h2>
+                <p>We receive your name, email address, profile picture and account ID. These, your timetable data and the time of your last visit are stored in Google Firebase (Cloud Firestore), so you can open them on other devices. The site owner can access stored data to run the service. We do not sell it or show ads.</p>
+                <h2>Contact form</h2>
+                <p>Messages sent through the contact form are stored with the name and email you enter.</p>
+                <h2>Delete your data</h2>
+                <p>Delete a theme inside the app to remove its data. To have your whole account record removed, use the <a href = 'https://prajwal250.github.io/User_Contact_Form/' target = '_blank'>contact form</a>.</p>
+            </details>
+        </section>
+    </main>
+        <footer>
+            <h2>About the Creator</h2>
+            <a href = 'https://www.linkedin.com/in/prajwal250/' target = '_blank'><img src = 'Creator_Photo.jpg' alt = 'Prajwal Das' /></a>
+            <p><span class = 'f-copy'>©</span> <span class = 'f-date'>1st Sep 2025</span>, released under <a href = 'https://github.com/prajwal250/Self_Track_Attendance/blob/main/LICENSE' target = '_blank'>MIT License</a>.</p>
+            <p>Created by <strong class = 'f-name'>Prajwal Das</strong> for <strong class = 'f-mini'>Mini Project</strong> in <strong class = 'f-year'>3rd year (pre-final year)</strong> of <strong class = 'f-course'>B.Tech CSE</strong> at <a href = 'https://www.ipec.org.in/' target = '_blank'>IPEC, Ghaziabad</a>, affiliated with <a href = 'https://aktu.ac.in/' target = '_blank'>AKTU, Lucknow</a>.</p>
+            <p>It lets you mark and save your own attendance, with or without sign-in, using themes, weekly timetables, period timings, notes, and attendance statistics for each subject.</p>
+            <p>Official Site : <a href = '/Self_Track_Attendance/' target = '_blank'>https://prajwal250.github.io/Self_Track_Attendance/</a>.</p>
+            <p>Found a bug in the website, or have a suggestion? Please let me know through the <a href = 'https://prajwal250.github.io/User_Contact_Form/' target = '_blank'>Contact Form</a>.</p>
+            <p><button class = 'link' id = 'privacy-link'>Privacy</button></p>
+        </footer>
+    <div id = 'toasts' aria-live = 'polite'></div>
+    <noscript><p class = 'noscript'>Please enable JavaScript to use the attendance tracker.</p></noscript>
+    <script src = 'Self_Attendance_Working.js?v=7' defer></script>
+</body>
+</html>

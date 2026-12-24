@@ -1,0 +1,10 @@
+# Backend and secrets must never enter this public repo
+Self_Attendance_Backend/
+node_modules/
+*Server.js
+*Service_Account*.json
+*serviceAccount*.json
+*firebase-adminsdk*.json
+.env
+.env.*
+*.log
